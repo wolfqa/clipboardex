@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Clipboard Upload Extension</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0f0f0f;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:#181818;
+    border:1px solid #2c2c2c;
+    border-radius:24px;
+    padding:40px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:#b5b5b5;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#202020;
+    border:1px solid #323232;
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#bcbcbc;
+    line-height:1.6;
+}
+
+button{
+    margin-top:20px;
+    border:none;
+    background:white;
+    color:black;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    padding:14px 18px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.success{
+    margin-top:18px;
+    color:#4dff91;
+    display:none;
+}
+
+.error{
+    margin-top:18px;
+    color:#ff5f5f;
+    display:none;
+}
+
+.footer{
+    margin-top:25px;
+    color:#8d8d8d;
+    font-size:14px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Clipboard Upload</h1>
+
+    <p class="subtitle">
+        This extension allows you to upload copied images directly
+        into websites without opening the file explorer every time.
+    </p>
+
+    <div class="card">
+        <h2>Clipboard Access</h2>
+
+        <p>
+            To make the extension work correctly, you need to allow
+            clipboard access. Your copied images stay locally on your device.
+        </p>
+
+        <button id="grantBtn">
+            Enable Clipboard Access
+        </button>
+
+        <div class="success" id="successMsg">
+            Clipboard access granted successfully.
+        </div>
+
+        <div class="error" id="errorMsg">
+            Clipboard permission was denied or unavailable.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>How It Works</h2>
+
+        <p>
+            • Copy an image<br>
+            • Click any upload button on websites<br>
+            • Select your copied image from the popup<br>
+            • Done
+        </p>
+    </div>
+
+    <div class="footer">
+        You can close this page after setup.
+    </div>
+
+</div>
+
+<script>
+const grantBtn = document.getElementById("grantBtn");
+const successMsg = document.getElementById("successMsg");
+const errorMsg = document.getElementById("errorMsg");
+
+grantBtn.addEventListener("click", async () => {
+
+    successMsg.style.display = "none";
+    errorMsg.style.display = "none";
+
+    try {
+
+        const permission = await navigator.permissions.query({
+            name: "clipboard-read"
+        });
+
+        if(permission.state === "granted" || permission.state === "prompt"){
+
+            await navigator.clipboard.read();
+
+            successMsg.style.display = "block";
+
+        } else {
+
+            errorMsg.style.display = "block";
+
+        }
+
+    } catch(err){
+
+        console.error(err);
+        errorMsg.style.display = "block";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
